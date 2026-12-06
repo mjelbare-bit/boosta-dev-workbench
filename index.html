@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>boosta (dot) dev</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="/css/main.css" />
+        <script type="module" src="/js/main.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Dev Workbench</h1>
+        </header>
+
+        <nav class="sidebar">
+            <section class="tool-panel">
+                    <div class="panel-title">
+                        <button
+                            type="button"
+                            class="panel-title panel-toggle"
+                            id="toggle-tools"
+                            aria-expanded="true"
+                            aria-controls="tools-links"
+                        >
+                            <span class="toggle-label">Tools</span>
+                            <span class="toggle-arrow" aria-hidden="true">◀</span>
+                        </button>
+                    </div>
+                    <div id="tools-links" class="tools-links">
+                        <a href="/" data-page="home">Home</a><br />
+                        <a href="/apitester" data-page="apitester">API Tester</a><br />
+                        <a href="/json" data-page="json">JSON Formatter</a>
+                    </div>
+            </section>
+        </nav>
+
+        <main class="workspace">
+            <section class="tool-panel">
+                    <div id="module-content">
+                    <div class="panel-title">Workspace</div>
+                    <p>Workspace content will go here</p>
+                    </div>
+            </section>
+        </main>
+
+        <section class="terminal-pane">
+            <section class="tool-panel">
+
+                    <div class="panel-title terminal-header">
+                        <button
+                            type="button"
+                            class="panel-toggle"
+                            id="toggle-terminal"
+                            aria-expanded="true"
+                            aria-controls="terminal-output"
+                        >
+                            <span class="toggle-label">Terminal</span>
+                            <span class="toggle-arrow" aria-hidden="true">▶</span>
+                        </button>
+
+                        <button type="button" id="clear-terminal">Clear</button>
+                    </div>
+                    <div class="terminal-output" id="terminal-output">
+                    </div>
+            </section>
+        </section>
+    </body>
+
+</html>

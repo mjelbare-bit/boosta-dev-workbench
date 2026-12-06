@@ -1,0 +1,677 @@
+
+/* ==============================
+   GLOBAL
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --tools-width: 220px;
+    --terminal-width: 450px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns:
+        var(--tools-width)
+        minmax(0, 1fr)
+        var(--terminal-width);
+
+    grid-template-areas:
+        "header header header"
+        "sidebar content terminal";
+
+    margin: 0;
+    padding: 12px;
+    height: 100dvh;
+    gap: 12px;
+
+    background-color: #0f172a;
+    color: #e2e8f0;
+
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* ==============================
+   GRID LAYOUT
+   ============================== */
+
+header, nav, main, .terminal-pane {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 16px;
+    outline: 1px solid #ffcc00;
+    outline-offset: -6px;
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: sidebar;
+}
+
+main {
+    grid-area: content;
+    min-height: 0;
+    overflow: auto;
+}
+
+.terminal-pane {
+    grid-area: terminal;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+}
+
+.workspace > .tool-panel {
+    min-height: 0;
+    min-width: 0;
+}
+
+#module-content {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* ==============================
+   NAVIGATION LINKS
+   ============================== */
+
+a, a:visited, a:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ffcc00;
+    text-decoration: underline;
+}
+
+.sidebar a::before {
+    content: "▸ ";
+    display: inline-block;
+    margin-right: 4px;
+}
+
+/* ==============================
+   SHARED PANEL HEADERS
+   ============================== */
+
+.panel-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.panel-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.panel-toggle:hover {
+    color: #ffcc00;
+}
+
+.panel-toggle .toggle-arrow {
+    font-size: 0.75em;
+}
+
+/* ==============================
+   TOOLS PANEL - COLLAPSE STATE
+   ============================== */
+
+body.tools-collapsed {
+    --tools-width: 40px;
+}
+
+body.tools-collapsed .sidebar {
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+body.tools-collapsed .tools-links {
+    display: none;
+}
+
+body.tools-collapsed #toggle-tools {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    height: 140px;
+    margin-bottom: 0;
+}
+
+body.tools-collapsed #toggle-tools .toggle-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+body.tools-collapsed #toggle-tools .toggle-arrow {
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   TERMINAL PANEL - NORMAL STATE
+   ============================== */
+
+.terminal-pane .tool-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.terminal-header #toggle-terminal {
+    width: auto;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+/* Arrow appears BEFORE Terminal text */
+#toggle-terminal .toggle-arrow {
+    order: -1;
+}
+
+#clear-terminal {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.terminal-output {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    white-space: pre-wrap;
+}
+
+button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+
+/* ==============================
+   TERMINAL PANEL - COLLAPSE STATE
+   ============================== */
+
+body.terminal-collapsed {
+    --terminal-width: 40px;
+}
+
+body.terminal-collapsed .terminal-pane {
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+body.terminal-collapsed .terminal-output,
+body.terminal-collapsed #clear-terminal {
+    display: none;
+}
+
+body.terminal-collapsed .terminal-header {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+body.terminal-collapsed #toggle-terminal {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 170px;
+    margin-bottom: 0;
+}
+
+body.terminal-collapsed #toggle-terminal .toggle-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+body.terminal-collapsed #toggle-terminal .toggle-arrow {
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   TERMINAL LOG LEVELS
+   ============================== */
+
+.terminal-info {
+    color: #8cb9ff;
+}
+
+.terminal-warn {
+    color: #f2c66b;
+}
+
+.terminal-error {
+    color: #ff868c;
+}
+
+.terminal-success {
+    color: #79d79d;
+}
+
+/* ==============================
+   API TESTER RULES
+   ============================== */
+
+ .api-tester {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+#api-method {
+    flex: 0 0 auto;
+    background-color: #0f172a;
+    color: inherit;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font: inherit;
+}
+
+.api-session-window {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+
+.api-tab-bar {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.api-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 8px 16px;
+    color: #94a3b8;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.api-tab:hover {
+    color: #ffcc00;
+}
+
+.api-tab.is-active {
+    color: #ffcc00;
+    border-bottom-color: #ffcc00;
+}
+
+.api-tab-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.api-tab-panel[hidden] {
+    display: none;
+}
+
+
+.api-session-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.api-tester > .panel-title {
+    margin-bottom: 20px;
+}
+
+.api-response-body {
+    border: 1px solid #ffcc00;
+    border-radius: 4px;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.api-session-dock {
+    min-height: 60px;
+    flex-shrink: 0;
+    padding: 8px;
+    background-color: #172235;
+    border: 1px solid #475569;
+    border-radius: 8px;
+}
+
+.api-session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: #293548;
+}
+
+.api-session-name-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#edit-session-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+}
+
+#edit-session-name:hover {
+    color: #ffcc00;
+}
+
+#close-session:hover {
+    color: #ff868c;
+    border-color: #ff868c;
+}
+
+#session-name-input {
+    width: 220px;
+    max-width: 100%;
+    min-width: 0;
+}
+
+#edit-session-name[hidden],
+#session-name-input[hidden],
+#save-session-name[hidden] {
+    display: none;
+}
+
+.api-session-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.api-session-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 28px;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.api-session-actions button:hover svg {
+    stroke: #ffcc00;
+}
+
+.api-session-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    gap: 8px;
+}
+
+.api-request-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#api-url {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Hide a minimized session without removing it from the DOM */
+.api-session-window.is-minimized {
+    display: none;
+}
+
+/* Keep the restore button hidden until needed */
+.api-session-restore[hidden] {
+    display: none;
+}
+
+/* Keep the dock at the bottom when no session is expanded */
+.api-session-dock {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.api-session-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.api-dock-session {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#new-session {
+    flex-shrink: 0;
+}
+
+.api-method {
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.api-body-editor {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    resize: none;
+
+    padding: 8px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid #ffcc00;
+    border-radius: 4px;
+
+    line-height: 1.5;
+    overflow: auto;
+}
+
+.api-body-editor,
+.api-response-body {
+    font-family: Consolas, "Liberation Mono", monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    tab-size: 4;
+}
+
+.api-headers-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+#api-headers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.api-header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+    gap: 8px;
+    align-items: center;
+}
+
+.api-header-row input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+
+    background: transparent;
+    color: inherit;
+    border: 1px solid #ffcc00;
+    border-radius: 4px;
+
+    font: inherit;
+    line-height: 1.5;
+}
+
+.api-header-row input::placeholder {
+    color: #94a3b8;
+}
+
+.api-header-row input:focus {
+    outline: 1px solid #ffcc00;
+    outline-offset: 0;
+}
+
+.api-delete-header {
+    color: #ff868c;
+    border-color: transparent;
+    font-size: 1.2rem;
+}
+
+.api-delete-header:hover {
+    border-color: #ff868c;
+}
+
+.api-response-status {
+    flex-shrink: 0;
+    padding: 6px 8px;
+    font-family: Consolas, "Liberation Mono", monospace;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.api-response-status.is-success {
+    color: #79d79d;
+}
+
+.api-response-status.is-error {
+    color: #ff868c;
+}
+
+.api-method-get {
+    color: #79d79d;
+}
+
+.api-method-post {
+    color: #f2c66b;
+}
+
+.api-method-put {
+    color: #8cb9ff;
+}
+
+.api-method-patch {
+    color: #c4a7ff;
+}
+
+.api-method-delete {
+    color: #ff868c;
+}

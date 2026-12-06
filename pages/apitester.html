@@ -1,0 +1,141 @@
+<div class="api-tester">
+
+    <div class="panel-title">API Tester</div>
+
+    <section class="api-session-window">
+
+        <div class="api-session-header">
+            <div class="api-session-name-controls">
+
+                <button type="button" id="edit-session-name">
+                    <span id="session-name-label">Session 1</span>
+                    <span aria-hidden="true">✎</span>
+                </button>
+
+                <input type="text"
+                    id="session-name-input"
+                    aria-label="Session name"
+                    hidden />
+
+                <button type="button"
+                        id="save-session-name"
+                        hidden>✓</button>
+
+            </div>
+            <div class="api-session-actions">
+                <button type="button"
+                        id="copy-response"
+                        title="Copy response body"
+                        aria-label="Copy response body">
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="8" y="8" width="14" height="14" rx="2"/>
+                        <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>
+                    </svg>
+                </button>
+
+                <button type="button"
+                        class="api-minimize-button"
+                        aria-label="Minimize session"
+                        title="Minimize session">
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </button>
+                <button type="button"
+                    id="close-session"
+                    title="Close session"
+                    aria-label="Close session">
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="api-session-content">
+            <div class="api-request-bar">
+                <label for="api-url">Request URL</label>
+                <select id="api-method" aria-label="HTTP method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="PATCH">PATCH</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+
+                <input
+                    type="url"
+                    id="api-url"
+                    placeholder="https://jsonplaceholder.typicode.com/posts/1"
+                    value="https://jsonplaceholder.typicode.com/posts/1"
+                />
+
+                <button type="button" id="run-test">Run Test</button>
+            </div>
+
+            <div class="api-tab-bar">
+                <button type="button" class="api-tab"
+                        data-tab="headers">
+                    Headers
+                </button>
+
+                <button type="button" class="api-tab"
+                        data-tab="body">
+                    Body
+                </button>
+
+                <button type="button" class="api-tab is-active"
+                        data-tab="response">
+                    Response
+                </button>
+            </div>
+
+            <div id="api-panel-headers" class="api-tab-panel" hidden>
+                <div class="api-headers-toolbar">
+                    <span>Request Headers</span>
+                    <button type="button" id="add-header">
+                        + Add Header
+                    </button>
+                </div>
+
+                <div id="api-headers-list"></div>
+            </div>
+
+
+            <div id="api-panel-body" class="api-tab-panel" hidden>
+                <textarea
+                    id="api-request-body"
+                    class="api-body-editor"
+                    placeholder="Enter request body..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div id="api-panel-response" class="api-tab-panel">
+                <div id="api-response-status" class="api-response-status">
+                    No response yet
+                </div>
+                <pre id="api-response" class="api-response-body"></pre>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="api-session-dock" id="api-session-dock">
+        <div id="api-session-list" class="api-session-list"></div>
+        <button type="button" id="new-session">
+            + New Session
+        </button>
+    </div>
+
+</div>
